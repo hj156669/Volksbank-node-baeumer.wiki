@@ -8,6 +8,7 @@ These: 20% der Daten werden in Excel verwaltet.
 * Datenbanken können viel größere Datenmengen effizienter verwalten. Excel ist begrenzt und wird ggf. langsam.
 * Bei gleichzeitiger Bearbeitung sind in Excel ggf. Sperrungen der Datei möglich.
 * In Excel sind die Daten unter Umständen redundant. Datenbanken vermeiden Redundanz. Redundanz bedeutet, dass Daten mehrfach gespeichert werden und sich dadurch eventuell widersprechen.
+* In Datenbanken kann man verhindern, dass Daten (versehentlich) gelöscht werden, die an anderer Stelle noch benötigt werden.
 
 Beispiel zur Redundanz in Excel: 
 
@@ -62,6 +63,22 @@ CD-Sammlung (Künstlername, Geburtsdatum, CDTitel, Label, LandKürzel, Land, Lie
 ## Forderungen der 2NF nach Codd
 
 * Tabelle muss bereits in 1 NF sein 
+* Alle Nichtschlüssel-Attribute müssen vollständig abhängig vom Primärschlüssel der Tabelle sein. 
+
+### Wir bringen die CD-Sammlung in Schritt 2 nach NF
+
+Für jedes Nichschlüssel-Attribut wird die Frage gestellt: "Können Sie mir den Wert nennen, wenn ich nur einen Teil des zusammengesetzten Primärschlüssels gebe?"
+
+Konkret: "Können Sie mir das Geburtsdatum nennen, wenn ich den Künstlername "Santana" gebe?
+Antwort: "Ja" --> Also hängt das Geburtsdatum nur vom Künstlernamen ab. 
+
+Wenn die Antwort "Ja" ist, dann wird jetzt das Nichtschlüsselattribut in eine neue Tabelle verschoben. Der Künstlername wird zum Primärschlüsselattribut in der neuen Tabelle. Die Tabellen sehen jetzt so aus: 
+
+CD-Sammlung (Künstlername, CDTitel, LandKürzel, Land, Liedname, Spieldauer)
+
+Künstler (Künstlername, Geburtsdatum)
+
+KünstlerCD (Künstlername, CDTitel, Label, Landkürzel, Land)
 
 
 
