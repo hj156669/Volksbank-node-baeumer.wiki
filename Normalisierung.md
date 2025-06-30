@@ -74,11 +74,42 @@ Antwort: "Ja" --> Also hängt das Geburtsdatum nur vom Künstlernamen ab.
 
 Wenn die Antwort "Ja" ist, dann wird jetzt das Nichtschlüsselattribut in eine neue Tabelle verschoben. Der Künstlername wird zum Primärschlüsselattribut in der neuen Tabelle. Die Tabellen sehen jetzt so aus: 
 
-CD-Sammlung (Künstlername, CDTitel, LandKürzel, Land, Liedname, Spieldauer)
+´´´
+CD-Sammlung (_Künstlername_, _CDTitel_, LandKürzel, _Liedname_)
 
-Künstler (Künstlername, Geburtsdatum)
+Künstler (_Künstlername_, Geburtsdatum)
 
-KünstlerCD (Künstlername, CDTitel, Label, Landkürzel, Land)
+KünstlerCD (_Künstlername_, _CDTitel_, Label, Landkürzel, Land, Spieldauer)
+´´´
+
+## Forderungen der 3NF nach Codd
+
+# Tabelle muss bereits in 2NF sein.
+# Es darf keine Abhängigkeiten zwischen Nichtschlüsselattributen geben
+
+Für jedes Nichtschlüsselattribut ist die Frage zu stellen: "Können Sie mir den Wert nennen, wenn ich den Wert eines anderen Nichtschlüsselattributs gebe?
+
+Konkret: "Können Sie mir das Land nennen, wenn ich Ihnen "DE" gebe?"
+
+
+´´´
+3NF_CD-Sammlung (_Künstlername_, _CDTitel_, LandKürzel, _Liedname_)
+
+3NF_Künstler (_Künstlername_, Geburtsdatum)
+
+3NF_KünstlerCD (_Künstlername_, _CDTitel_, Label, Spieldauer)
+
+3NF_Land (_Landkürzel_, Land)
+
+3NF_Label (_Label_, Landkürzel)
+
+´´´
+
+Die Tabelle CD_Sammlung hat keine NS_Attribute. Also ist die Tabelle automatisch in 3NF, sobald sie in 2NF ist. 
+Die Tabelle Künstler hat nur ein NS-Attribut. Also ist die Tabelle automatisch in 3NF, sobald sie in 2NF ist.
+Das Land ist abhängig vom Landkürzel. Konkret: Wenn ich "DE" gebe, dann ist die Antwort eindeutig "Deutschland".
+Das abhänige Attribut wird nun ausgeschnitten und in eine neue Tabelle eingefügt. 
+Dasjenige Attribut, von dem das Abhängige abhängt, wird zum Schlüssel in der neuen Tabelle.
 
 
 
