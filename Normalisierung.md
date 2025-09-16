@@ -120,7 +120,7 @@ Dasjenige Attribut, von dem das Abhängige abhängt, wird zum Schlüssel in der 
 
 1NF_Zeugnis (_Nachname_, _Vorname_, _Schuljahr_, _Fächer_, _Halbjahr_, _Geburtsdatum_,  Beruf, Fachklasse, Fehlstd, UnetschFehlstd, Noten, Zeugnisdatum, Bestanden, Schulleitung, Klassenleitung, Bemerkung, Ausstellungsort, Lernbereich)
 
-Aufgabe 2
+
 Student (_Nachname_, _Vorname_, _Geburtsdatum_, Geburtsort)
 
 
