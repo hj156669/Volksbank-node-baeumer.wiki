@@ -103,7 +103,7 @@ Konkret: "Können Sie mir das Land nennen, wenn ich Ihnen "DE" gebe?"
 
 3NF_Label (_Label_, Landkürzel)
 
-´´´
+´´´ 
 
 Die Tabelle CD_Sammlung hat keine NS_Attribute. Also ist die Tabelle automatisch in 3NF, sobald sie in 2NF ist. 
 Die Tabelle Künstler hat nur ein NS-Attribut. Also ist die Tabelle automatisch in 3NF, sobald sie in 2NF ist.
@@ -111,5 +111,16 @@ Das Land ist abhängig vom Landkürzel. Konkret: Wenn ich "DE" gebe, dann ist di
 Das abhänige Attribut wird nun ausgeschnitten und in eine neue Tabelle eingefügt. 
 Dasjenige Attribut, von dem das Abhängige abhängt, wird zum Schlüssel in der neuen Tabelle.
 
+# Aufgabe Zeugnis
+
+<img width="663" height="842" alt="image" src="https://github.com/user-attachments/assets/010d2a23-53cd-4f47-9eb7-59e94ceefa7e" />
+
+
+1NF_Zeugnis (_Nachname_, _Vorname_, _Schuljahr_, _Fächer_, _Halbjahr_, _Geburtsdatum_, Geburtsort, Beruf, Fachklasse, Fehlstd, UnetschFehlstd, Noten, Zeugnisdatum, Bestanden, Schulleitung, Klassenleitung, Bemerkung, Ausstellungsort, Lernbereich)
+
+1NF_Zeugnis (_Nachname_, _Vorname_, _Schuljahr_, _Fächer_, _Halbjahr_, _Geburtsdatum_,  Beruf, Fachklasse, Fehlstd, UnetschFehlstd, Noten, Zeugnisdatum, Bestanden, Schulleitung, Klassenleitung, Bemerkung, Ausstellungsort, Lernbereich)
+
+Aufgabe 2
+Student (_Nachname_, _Vorname_, _Geburtsdatum_, Geburtsort)
 
 
